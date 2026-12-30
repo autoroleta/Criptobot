@@ -122,7 +122,7 @@ export function AutoRoletaRegisterModal({ open, onOpenChange, onRegister, prefil
         <DialogHeader className="items-center space-y-1.5 text-center">
           <AutoRoletaMark className="mb-1 h-11 w-11" />
           <DialogTitle className="font-display text-2xl font-bold tracking-tight">Crie sua conta</DialogTitle>
-          <DialogDescription className="text-sm text-muted-foreground">Etapa 1 de 2 · Seus dados de acesso à OperAI</DialogDescription>
+          <DialogDescription className="text-sm text-muted-foreground">Etapa 1 de 2 · Seus dados de acesso ao CripToBot</DialogDescription>
           <button type="button" disabled={busy} className="min-h-11 text-sm font-medium text-primary underline underline-offset-4" onClick={login}>Já tenho conta. Entrar</button>
         </DialogHeader>
 
@@ -180,7 +180,7 @@ export function AutoRoletaRegisterModal({ open, onOpenChange, onRegister, prefil
 
           <label htmlFor="register-whatsapp-opt-in" className="flex cursor-pointer items-start gap-2.5 rounded-lg bg-muted/30 p-2.5">
             <Checkbox id="register-whatsapp-opt-in" checked disabled className="mt-0.5" />
-            <span className="text-[11px] leading-4 text-muted-foreground">Quero receber pelo WhatsApp mensagens de suporte, atendimento e avisos da minha conta no OperAI. Você pode sair a qualquer momento respondendo SAIR.</span>
+            <span className="text-[11px] leading-4 text-muted-foreground">Quero receber pelo WhatsApp mensagens de suporte, atendimento e avisos da minha conta no CripToBot. Você pode sair a qualquer momento respondendo SAIR.</span>
           </label>
 
           <p className="flex items-center justify-center gap-1 text-center text-[11px] leading-4 text-muted-foreground">

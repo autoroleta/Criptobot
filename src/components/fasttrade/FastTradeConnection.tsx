@@ -118,7 +118,7 @@ export function FastTradeConnection() {
         </form>
 
         <p className="mt-4 text-center text-[11px]" style={{ color: FT.muted }}>
-          Suas credenciais vão direto para a carteira do FastFlight. O OperAI guarda só a sessão, nunca a senha.
+          Suas credenciais vão direto para a carteira do FastFlight. O CripToBot guarda só a sessão, nunca a senha.
         </p>
       </div>
     </div>

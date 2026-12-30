@@ -69,7 +69,7 @@ export function ConfirmAccountModal({ open, onOpenChange, email, password, autoS
     if (pass) {
       setBusy('Conta confirmada. Entrando…');
       const result = await supabase.auth.signInWithPassword({ email, password: pass }).catch(() => null);
-      if (result && !result.error) return finish('Conta confirmada. Bem-vindo à OperAI!');
+      if (result && !result.error) return finish('Conta confirmada. Bem-vindo ao CripToBot!');
     }
     finish('Conta confirmada! Entre com sua senha.');
   };

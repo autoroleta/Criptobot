@@ -160,7 +160,7 @@ export function AutoRoletaUserMenu({ userId, onSignedOut }: Props) {
         <DropdownMenuContent align="end" className="roleta-theme w-72 border-border bg-popover text-popover-foreground">
           <DropdownMenuLabel className="py-2.5">
             <span className="block truncate text-sm">{accountName}</span>
-             <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">{email || 'Conta OperAI'}</span>
+             <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">{email || 'Conta CripToBot'}</span>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <div className="flex items-center justify-between gap-2 px-2 py-2">

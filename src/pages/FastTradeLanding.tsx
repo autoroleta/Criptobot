@@ -44,7 +44,7 @@ export default function FastTradeLanding() {
         <div className="mx-auto flex max-w-[480px] items-center gap-2.5">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "linear-gradient(145deg,#1b3a2e,#13213a)", border: "1px solid rgba(25,224,142,.35)", boxShadow: "0 0 22px rgba(25,224,142,.18)" }}><Rocket className="h-5 w-5" style={{ color: FT.up }} /></div>
           <div>
-            <div className="text-base font-extrabold" style={{ background: "linear-gradient(90deg,#eaf1f8,#9fb2c9)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Fast<span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Trade</span>_Bot</div>
+            <div className="text-base font-extrabold" style={{ background: "linear-gradient(90deg,#eaf1f8,#9fb2c9)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>CripTo<span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Bot</span></div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px]" style={{ color: FT.muted }}>
               <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: FT.up, boxShadow: `0 0 8px ${FT.up}` }} />automação de operações
             </div>
@@ -62,7 +62,7 @@ export default function FastTradeLanding() {
           Opere no <span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>CripTrade</span> no automático.
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed" style={{ color: FT.muted }}>
-          O FastTrade_Bot executa suas estratégias de entrada no FastFlight por você — com gestão, limites de segurança e histórico de cada operação. Sem promessas de lucro ou resultado.
+          O CripToBot executa suas estratégias de entrada no CripTrade por você — com gestão, limites de segurança e histórico de cada operação. Sem promessas de lucro ou resultado.
         </p>
 
         <div className="mt-5 flex flex-col gap-2.5">
@@ -103,7 +103,7 @@ export default function FastTradeLanding() {
           <div className="mt-2 text-[18px] font-extrabold">Pronto pra deixar no automático?</div>
           <div className="mt-1 text-[12px]" style={{ color: FT.muted }}>Comece no Demo, sem risco. Nenhuma operação é ativada sozinha.</div>
           <button onClick={entrar} className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-extrabold" style={{ color: "#04140c", background: "linear-gradient(180deg,#27ec9b,#12bd80)" }}>
-            <Zap className="h-5 w-5" /> Entrar no FastTrade_Bot
+            <Zap className="h-5 w-5" /> Entrar no CripToBot
           </button>
         </div>
 

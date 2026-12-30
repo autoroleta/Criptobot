@@ -81,8 +81,8 @@ export function OperaiLogin({ compact, brokerId, openBroker, onRegistered }: Pro
       <form noValidate className="w-full max-w-sm space-y-4" onSubmit={signIn} aria-busy={busy}>
         <div className="space-y-2 text-center">
           <AutoRoletaMark className="mx-auto h-12 w-12" />
-          <h1 className="font-display text-xl font-bold">{compact ? 'OperAI + IA' : 'Entrar na OperAI'}</h1>
-          <p className="text-sm text-muted-foreground">{compact ? 'Entre para acessar sua visão compacta.' : 'Use o e-mail e a senha da sua conta OperAI.'}</p>
+          <h1 className="font-display text-xl font-bold">{compact ? 'CripToBot' : 'Entrar no CripToBot'}</h1>
+          <p className="text-sm text-muted-foreground">{compact ? 'Entre para acessar sua visão compacta.' : 'Use o e-mail e a senha da sua conta CripToBot.'}</p>
         </div>
         {pending && <Button type="button" disabled={busy} className="h-11 w-full" onClick={() => setConfirmOpen(true)}>Confirmar pelo WhatsApp</Button>}
         <div className="space-y-1.5">
