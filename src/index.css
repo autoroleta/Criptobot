@@ -204,7 +204,7 @@
   }
 
   body {
-    @apply bg-background text-foreground font-mono;
+    @apply bg-background text-foreground font-sans;
     min-width: 320px;
     touch-action: pan-x pan-y pinch-zoom;
     background-image: 

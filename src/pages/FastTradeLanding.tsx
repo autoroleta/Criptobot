@@ -60,7 +60,7 @@ export default function FastTradeLanding() {
         <div className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold" style={{ background: "rgba(217,184,106,.1)", border: "1px solid rgba(217,184,106,.3)", color: GOLD }}>
           <TrendingUp className="h-3.5 w-3.5" /> Mercado financeiro rápido
         </div>
-        <h1 className="mt-4 text-[32px] font-extrabold leading-[1.1]">
+        <h1 className="mt-4 font-display text-[34px] font-bold leading-[1.08] tracking-tight">
           Opere no <span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>CripTrade</span> no automático.
         </h1>
         <p className="mt-3 text-[14px] leading-relaxed" style={{ color: FT.muted }}>
@@ -102,7 +102,7 @@ export default function FastTradeLanding() {
         {/* CTA final */}
         <div className="mt-7 overflow-hidden rounded-[22px] p-5 text-center" style={{ background: "radial-gradient(130% 120% at 50% -20%, rgba(25,224,142,.18), rgba(10,15,24,.2)), #0a0f18", border: "1px solid rgba(25,224,142,.4)" }}>
           <Activity className="mx-auto h-8 w-8" style={{ color: FT.up }} />
-          <div className="mt-2 text-[18px] font-extrabold">Pronto pra deixar no automático?</div>
+          <div className="mt-2 font-display text-[19px] font-bold tracking-tight">Pronto pra deixar no automático?</div>
           <div className="mt-1 text-[12px]" style={{ color: FT.muted }}>Comece no Demo, sem risco. Nenhuma operação é ativada sozinha.</div>
           <button onClick={entrar} className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-extrabold" style={{ color: "#04140c", background: "linear-gradient(180deg,#27ec9b,#12bd80)" }}>
             <Zap className="h-5 w-5" /> Entrar no CripToBot
@@ -120,7 +120,7 @@ export default function FastTradeLanding() {
       {loginOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto" style={{ background: "#070b11" }}>
           <button onClick={() => setLoginOpen(false)} aria-label="Voltar" className="fixed left-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "rgba(10,15,24,.85)", border: `1px solid ${FT.border}`, color: FT.muted, backdropFilter: "blur(8px)" }}><X className="h-5 w-5" /></button>
-          <OperaiLogin compact openBroker={openPopup} />
+          <OperaiLogin compact />
         </div>
       )}
     </div>

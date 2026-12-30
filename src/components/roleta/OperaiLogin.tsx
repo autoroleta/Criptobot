@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
-import { AutoRoletaMark } from './AutoRoletaLogo';
+import { CriptoBotMark } from '@/components/brand/CriptoBotLogo';
 import { AutoRoletaRegisterModal, type AutoRoletaRegistration } from './AutoRoletaRegisterModal';
 import { ConfirmAccountModal } from './ConfirmAccountModal';
 import { ForgotPasswordModal } from './ForgotPasswordModal';
@@ -80,7 +80,7 @@ export function OperaiLogin({ compact, brokerId, openBroker, onRegistered }: Pro
     <div className="roleta-theme flex min-h-[100svh] items-center justify-center bg-background px-4 py-8 text-foreground">
       <form noValidate className="w-full max-w-sm space-y-4" onSubmit={signIn} aria-busy={busy}>
         <div className="space-y-2 text-center">
-          <AutoRoletaMark className="mx-auto h-12 w-12" />
+          <div className="flex justify-center"><CriptoBotMark size={56} /></div>
           <h1 className="font-display text-xl font-bold">{compact ? 'CripToBot' : 'Entrar no CripToBot'}</h1>
           <p className="text-sm text-muted-foreground">{compact ? 'Entre para acessar sua visão compacta.' : 'Use o e-mail e a senha da sua conta CripToBot.'}</p>
         </div>
@@ -102,7 +102,7 @@ export function OperaiLogin({ compact, brokerId, openBroker, onRegistered }: Pro
           {(passwordError || error) && <p role="alert" id="login-password-error" className="text-sm text-destructive">{passwordError || error}</p>}
           <button type="button" disabled={busy} className="block min-h-11 w-full text-right text-sm text-primary underline underline-offset-2" onClick={() => setForgotOpen(true)}>Esqueci minha senha</button>
         </div>
-        <Button type="submit" className="h-12 w-full" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <LockKeyhole />}{busy ? 'Entrando…' : 'Entrar'}</Button>
+        <Button type="submit" className="h-12 w-full font-bold" style={{ background: 'linear-gradient(180deg,#27ec9b,#12bd80)', color: '#04140c' }} disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : <LockKeyhole />}{busy ? 'Entrando…' : 'Entrar'}</Button>
         <Button type="button" disabled={busy} variant="outline" className="h-11 w-full" onClick={() => setRegisterOpen(true)}><UserPlus />Criar conta</Button>
         {openBroker && <>
           <div className="flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />ou<span className="h-px flex-1 bg-border" /></div>
