@@ -91,6 +91,7 @@ export default function FastTradeModule() {
     return () => { alive = false; sub.subscription.unsubscribe(); };
   }, []);
 
+  const seededRef = useRef(false);
   const load = useCallback(async () => {
     const uid = (await supabase.auth.getUser()).data.user?.id;
     if (!uid) return;
@@ -105,6 +106,18 @@ export default function FastTradeModule() {
     ]);
     setStrats((s.data ?? []) as Strat[]);
     setOps((o.data ?? []) as Op[]);
+    // Usuário sem nenhuma estratégia: semeia uma "Modelo IA" ATIVA por ativo (uma única vez),
+    // pra ele só precisar ligar o Demo. Novos usuários e contas antigas sem estratégia.
+    if (!seededRef.current && (s.data?.length ?? 0) === 0) {
+      seededRef.current = true;
+      for (const a of ["btc", "eth", "sol", "meme"]) {
+        try {
+          const g = await db.rpc("fasttrade_generate_auto", { p_asset: a, p_risk: "moderado" });
+          const nid = (g.data as { id?: string } | null)?.id;
+          if (nid) await db.rpc("fasttrade_strategy_set_active", { p_id: nid, p_active: true });
+        } catch { /* segue; dá pra ativar manualmente na aba Estratégias */ }
+      }
+    }
     if (mode === "demo") {
       let w = await db.from("fasttrade_demo_wallets").select("demo_enabled,current_balance,start_balance,session_profit,stop_win,stop_loss").eq("user_id", uid).maybeSingle();
       if (!w.data) {
