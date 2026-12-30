@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { Rocket, Zap, ShieldCheck, Activity, SlidersHorizontal, History as HistoryIcon, ArrowRight, Check, TrendingUp, X } from "lucide-react";
 import { FT } from "@/lib/fasttrade-theme";
+import { CriptoBotMark, CriptoBotHero } from "@/components/brand/CriptoBotLogo";
 import { FastTradeSocialProof } from "@/components/fasttrade/FastTradeSocialProof";
 import { openCriptradeSite } from "@/lib/fastplayBot";
 import { OperaiLogin } from "@/components/roleta/OperaiLogin";
@@ -42,7 +43,7 @@ export default function FastTradeLanding() {
       {/* header */}
       <header className="sticky top-0 z-30 border-b px-[18px] py-3.5" style={{ background: "rgba(7,11,17,.72)", backdropFilter: "blur(18px)", borderColor: FT.border }}>
         <div className="mx-auto flex max-w-[480px] items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "linear-gradient(145deg,#1b3a2e,#13213a)", border: "1px solid rgba(25,224,142,.35)", boxShadow: "0 0 22px rgba(25,224,142,.18)" }}><Rocket className="h-5 w-5" style={{ color: FT.up }} /></div>
+          <CriptoBotMark size={42} />
           <div>
             <div className="text-base font-extrabold" style={{ background: "linear-gradient(90deg,#eaf1f8,#9fb2c9)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>CripTo<span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Bot</span></div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px]" style={{ color: FT.muted }}>
@@ -55,6 +56,7 @@ export default function FastTradeLanding() {
 
       <main className="mx-auto max-w-[480px] px-[18px] py-6">
         {/* HERO */}
+        <div className="mb-5 flex justify-center"><CriptoBotHero /></div>
         <div className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold" style={{ background: "rgba(217,184,106,.1)", border: "1px solid rgba(217,184,106,.3)", color: GOLD }}>
           <TrendingUp className="h-3.5 w-3.5" /> Mercado financeiro rápido
         </div>

@@ -24,6 +24,7 @@ import { FastTradeConnection } from "@/components/fasttrade/FastTradeConnection"
 import { FastTradeGestao } from "@/components/fasttrade/FastTradeGestao";
 import { FastTradeSocialProof } from "@/components/fasttrade/FastTradeSocialProof";
 import { CripTradeBanner } from "@/components/fasttrade/CripTradeBanner";
+import { CriptoBotMark } from "@/components/brand/CriptoBotLogo";
 import OppiPresenter from "@/components/fasttrade/OppiPresenter";
 import FastTradeLanding from "./FastTradeLanding";
 import { AutoRoletaUserMenu } from "@/components/roleta/AutoRoletaUserMenu";
@@ -317,9 +318,9 @@ export default function FastTradeModule() {
       <header className="sticky top-0 z-30 border-b px-[18px] py-3.5" style={{ background: "rgba(7,11,17,.72)", backdropFilter: "blur(18px)", borderColor: FT.border }}>
         <div className="mx-auto flex max-w-[480px] items-center gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ background: "linear-gradient(145deg,#1b3a2e,#13213a)", border: "1px solid rgba(25,224,142,.35)", boxShadow: "0 0 22px rgba(25,224,142,.18)" }}><Rocket className="h-5 w-5" style={{ color: FT.up }} /></div>
+            <CriptoBotMark size={40} />
             <div>
-              <div className="text-base font-extrabold" style={{ background: "linear-gradient(90deg,#eaf1f8,#9fb2c9)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Fast<span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Trade</span></div>
+              <div className="text-base font-extrabold" style={{ background: "linear-gradient(90deg,#eaf1f8,#9fb2c9)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>CripTo<span style={{ background: "linear-gradient(90deg,#19e08e,#4bd7ff)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Bot</span></div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px]" style={{ color: FT.muted }}>
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: connected ? FT.up : FT.down, boxShadow: `0 0 8px ${connected ? FT.up : FT.down}` }} />
                 {connected ? "mercado ao vivo" : "conectando ao mercado…"}
