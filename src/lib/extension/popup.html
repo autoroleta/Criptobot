@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>OperAI · Real Simulado</title>
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0; width: 360px; background: #10151d; color: #f4f7fa; font: 14px/1.5 system-ui, sans-serif; padding: 18px }
+    header, .row, footer, nav { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+    header { font-size: 20px; font-weight: 700; margin-bottom: 16px }
+    header span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #79f5c8; border: 1px solid #2e6756; padding: 3px 9px; border-radius: 20px }
+    p { margin: 8px 0 12px }
+    small, p, #sync { display: block; color: #b2bfce; font-size: 12px }
+    input, button { font: inherit; border-radius: 8px; padding: 9px 10px; border: 1px solid #354251; background: #192331; color: inherit }
+    input, #connect { width: 100%; margin-top: 10px }
+    button { cursor: pointer; font-size: 13px; font-weight: 600 }
+    #connect, [aria-pressed=true] { color: #10241c; background: #79f5c8; border-color: transparent }
+    button:disabled { opacity: .6; cursor: wait }
+    :focus-visible { outline: 2px solid #79f5c8; outline-offset: 2px }
+    .card { background: #182a29; border-radius: 12px; padding: 14px; margin-bottom: 12px }
+    #balance { display: block; font-size: 28px; font-variant-numeric: tabular-nums }
+    #feedback { color: #ffd292; font-size: 13px; margin-top: 10px }
+    #feedback:empty { display: none }
+    nav button { padding: 7px; flex: 1; font-size: 12px }
+    #history { max-height: 245px; overflow-y: auto; margin-top: 10px }
+    .row { padding: 8px 4px; border-top: 1px solid #2c3541; font-size: 13px; overflow-wrap: anywhere }
+    .row strong { flex-shrink: 0; font-variant-numeric: tabular-nums }
+    .gain { color: #79f5c8 } .loss { color: #ffa1a1 }
+    footer { margin-top: 14px }
+    #forget { color: #ffc4be; background: transparent; border: none }
+  </style>
+</head>
+<body>
+  <header>OperAI <span>Real Simulado</span></header>
+  <form id="setup">
+    <label for="key">Chave da extensão</label>
+    <p>No OperAI, abra Ajustes → Extensão e clique em “Gerar e copiar chave”.</p>
+    <input id="key" type="password" autocomplete="off" placeholder="Cole a chave aqui" required autofocus spellcheck="false">
+    <button id="connect">Conectar</button>
+    <p>A chave fica salva neste perfil do Chrome. A extensão só consulta dados simulados, sem enviar apostas.</p>
+  </form>
+  <main hidden id="panel">
+    <div class="card">Saldo simulado<strong id="balance"></strong><small id="sync"></small></div>
+    <nav aria-label="Histórico simulado">
+      <button data-view="game_history" aria-pressed="true">Rodadas</button>
+      <button data-view="transactions" aria-pressed="false">Extrato</button>
+      <button data-view="daily_totals" aria-pressed="false">Por dia</button>
+    </nav>
+    <p id="caption"></p>
+    <div id="history"></div>
+  </main>
+  <div role="status" id="feedback"></div>
+  <footer hidden id="controls">
+    <button id="refresh">Atualizar</button>
+    <button id="forget">Esquecer chave</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

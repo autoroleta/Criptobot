@@ -1,0 +1,19 @@
+# Estratégias testadas no Demo, usadas no Real
+
+## Objetivo
+O usuário testa uma estratégia no Demo e pode usar **o mesmo padrão de leitura, seleção de apostas e gestão** no Real. Os resultados de roleta que alimentam a análise devem ser os mesmos por mesa; as apostas e saldos permanecem separados. A única diferença operacional é que, no Real, uma entrada elegível é enviada à conta 1win e seu resultado financeiro vem da casa.
+
+## O que será feito
+1. **Corrigir o significado do contador.** A faixa “em uso” hoje conta estratégias prontas, não necessariamente ativas: na conta examinada há 145 estratégias Demo atuais/prontas, mas nenhuma com `active=true`; o Real tem um conjunto separado. Mostrar claramente “disponíveis”, “em análise” e “aptas para apostar” em cada modo, sem inflar o total.
+2. **Passar uma estratégia do Demo para o Real.** Disponibilizar uma ação clara na lista de estratégias para usar no Real o modelo testado, copiando seu padrão, mesa, apostas, configuração de ficha/gales/ciclos/proteção zero e gestão, sem copiar banca, lucro, estado de uma operação nem histórico. Preservar o original Demo. Impedir cópias duplicadas e permitir atualizar uma cópia quando a origem mudar, com confirmação antes de alterar uma estratégia Real em uso.
+3. **Espelhar a geração futura, sem criar dois modelos divergentes.** Para as mesas selecionadas, fazer as novas estratégias geradas e aprovadas no Demo aparecerem também no Real com vínculo estável à origem; estratégias já existentes entram por sincronização idempotente. Manter estratégias manuais Real independentes intactas. Usar o mesmo resultado de roleta para avaliar padrões em ambos os modos, sem reutilizar resultado de aposta simulada como se fosse resultado financeiro da 1win.
+4. **Mostrar todas, operar somente as aptas.** Exibir no Real as estratégias das sete mesas selecionadas. Para as quatro mesas sem integração Real comprovada, mostrar “Aguardando integração Real” e impedir sinal/aposta; não inventar resultados, identificação de mesa, feed ou confirmação. Nas três mesas já verificadas, manter checagens de feed recente, conexão, saldo, consentimento, trava de conta e limites.
+5. **Conferir a equivalência.** Testar com resultados históricos/casos simulados os mesmos padrões, apostas, progressão de gale/ciclo, proteção zero e stops nos dois modos. Conferir que os sinais nascem do mesmo resultado, que o Real só envia nas mesas elegíveis, que ativar/desativar não altera o Demo e que erros ou retorno inconclusivo da 1win não são registrados como vitória. Nenhuma aposta real será feita nesta implementação.
+
+## Detalhes técnicos
+- As estratégias e os geradores atualmente são registros distintos por `mode`; o gerador usa o mesmo histórico de `roleta_resultados`, mas assinaturas ligadas ao gerador permitem conjuntos diferentes. A sincronização precisará de vínculo de origem e idempotência no banco, com validação de posse do usuário, sem transformar estratégias automáticas em cópias manuais sem controle de ciclo de vida.
+- Validar a equivalência nas rotinas de preparação de sinal Real, processamento Demo e liquidação Real; conservar snapshots de gestão e registros financeiros separados. Manter intactas as barreiras de mesa e a liberação financeira autenticada no servidor.
+- O mesmo padrão e o mesmo número sorteado podem produzir o mesmo sinal teórico, **não o mesmo resultado financeiro garantido**: uma entrada Real pode não ser aceita pela 1win, ter valor executado diferente ou não ter retorno confirmado. Esses estados devem aparecer honestamente no relatório.
+
+## Pendências externas
+As quatro mesas sem feed/mapeamento/handshake confirmados continuam apenas para análise/Demo até existir evidência real por mesa. A liquidação financeira ponta a ponta de uma aposta nativa ainda não foi observada; só pode ser conferida numa operação iniciada pelo usuário com saldo real.

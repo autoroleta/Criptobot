@@ -1,0 +1,14 @@
+# Evitar operações Real travadas após a aposta
+
+## Diagnóstico confirmado
+Na aposta das 23:36, a 1win aceitou R$ 0,50 na Mega Roulette e enviou às 23:37:57 um resultado **loss**, número 17 e retorno líquido de **-R$ 0,50**. A conexão recebeu esse resultado e o saldo consultado foi R$ 32,23. Portanto, este caso **não foi demora nem ausência de confirmação da 1win**. A gravação final da operação falhou com `settlement_reconciliation_required`; o motivo específico da falha ainda precisa ser identificado. O registro ficou com resultado da 1win guardado, mas sem liquidação no histórico, mantendo a trava financeira ativa e a estratégia “em andamento”.
+
+## Plano
+1. Identificar a falha exata da liquidação desta operação em ambiente controlado, sem chamar novamente a API de aposta. Conferir as regras de validação, a transação e seus efeitos de stop/ciclo para corrigir a causa, não apenas liberar a trava.
+2. Criar uma recuperação **idempotente e restrita** para resultados já recebidos e correlacionados pelo identificador da aposta: concluir o registro financeiro uma única vez com os valores informados pela 1win; somente depois liberar a trava e avançar a estratégia. Reconciliar a operação das 23:36 por esse caminho, verificando o histórico e os saldos registrados, sem reenviar a aposta.
+3. Separar explicitamente dois estados: **resultado conhecido, gravação pendente** (repetir apenas a gravação segura) e **resultado não recebido** (marcar como Bloqueada após encerrar a espera, sem inventar win/loss nem iniciar gale). Para o segundo caso, acrescentar recuperação independente da conexão que finalize o registro e libere o próximo **sinal novo**, sem reutilizar a aposta anterior.
+4. Tornar o fluxo mais ágil com limites de espera compatíveis com as rodadas observadas, sem interromper uma aposta aceita prematuramente; registrar tempos de aceite, resultado e gravação e exibir o estado verdadeiro na operação. Alertar a administração quando a recuperação automática falhar, em vez de deixar a operação indefinidamente como “em andamento”.
+5. Testar cenários de resultado recebido com falha de gravação, ausência de resultado, queda da conexão, repetição da recuperação, stop e disputa entre sinais. Preservar Demo, a correlação por identificador e a proibição de apostar duas vezes para o mesmo sinal.
+
+## Detalhes técnicos
+A correção deve atuar no serviço `execute-1win-bet`, na liquidação `settle_iautobet_native_real_bet`, nas travas `iautobet_native_execution_locks` e na fila/estado da estratégia. A função atual espera até cinco minutos por resultado; neste incidente o resultado chegou em aproximadamente 77 segundos. A recuperação deve ser executada somente no servidor, com validação do sinal, da conta, do identificador e da evidência da 1win, preservando histórico auditável e checagens de Stop Win/Loss. Nenhuma aposta real será enviada para testar a correção.

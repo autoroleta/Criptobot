@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Ranking DM Sans";
+  src: url("../../assets/fonts/dm-sans-regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ranking DM Sans";
+  src: url("../../assets/fonts/dm-sans-bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ranking Space Grotesk";
+  src: url("../../assets/fonts/space-grotesk-semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Tema exclusivo do painel administrativo (escopo isolado em .admin-scope).
+   Não afeta nenhuma outra página do produto. */
+
+.admin-scope {
+  --success: 142 71% 45%;
+  --success-foreground: 218 49% 8%;
+  --background: 222 24% 8%;
+  --foreground: 214 28% 92%;
+
+  --card: 222 22% 11%;
+  --card-foreground: 214 28% 92%;
+
+  --popover: 222 24% 10%;
+  --popover-foreground: 214 28% 92%;
+
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 8%;
+
+  --secondary: 222 18% 16%;
+  --secondary-foreground: 214 24% 88%;
+
+  --muted: 222 18% 15%;
+  --muted-foreground: 217 12% 62%;
+
+  --accent: 158 74% 44%;
+  --accent-foreground: 222 47% 8%;
+
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 220 16% 20%;
+  --input: 220 16% 18%;
+  --ring: 217 91% 60%;
+
+  --sidebar-background: 224 26% 9%;
+  --sidebar-foreground: 214 22% 86%;
+  --sidebar-border: 220 16% 18%;
+
+  --radius: 0.65rem;
+
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Superfícies */
+.admin-scope .admin-surface {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+}
+
+.admin-scope .admin-panel {
+  background:
+    linear-gradient(180deg, hsl(var(--card)) 0%, hsl(222 22% 10%) 100%);
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.03) inset, 0 12px 30px -18px hsl(0 0% 0% / 0.7);
+}
+
+/* Neutraliza efeitos "gamer" herdados dentro do admin */
+.admin-scope .glass-card {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 12px 30px -20px hsl(0 0% 0% / 0.6) !important;
+}
+
+.admin-scope .text-glow-cyan,
+.admin-scope .text-glow-green,
+.admin-scope .text-glow,
+.admin-scope .neon-text {
+  text-shadow: none !important;
+}
+
+.admin-scope * {
+  font-family: inherit;
+}
+
+.admin-scope table {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-scope img,
+.admin-scope svg,
+.admin-scope canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .admin-scope {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-scope .admin-panel,
+  .admin-scope .admin-surface {
+    min-width: 0;
+  }
+
+  .admin-scope [class*="overflow-x-auto"],
+  .admin-scope [class*="overflow-auto"] {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Prova social da Assertividade: tipografia e acabamento isolados. */
+/* Radix Dialog/Popover content portals to document.body, outside .admin-scope,
+   so a lone ".ranking-commercial" class there never matched the descendant rule
+   below. Also match it combined on the same element (e.g. DialogContent). */
+.admin-scope .ranking-commercial,
+.ranking-commercial.admin-scope {
+  --accent: 156 78% 51%;
+  --warning: 43 85% 68%;
+  --card: 140 17% 8%;
+  --background: 140 18% 4%;
+  --border: 145 15% 18%;
+  font-family: "Ranking DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.admin-scope .ranking-commercial .ranking-title {
+  font-family: "Ranking Space Grotesk", "Ranking DM Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.admin-scope .ranking-commercial .ranking-hero {
+  background:
+    linear-gradient(115deg, hsl(var(--accent) / 0.06), transparent 38%),
+    hsl(var(--card));
+  box-shadow: 0 24px 60px -42px hsl(var(--accent) / 0.5);
+}
+
+.admin-scope .ranking-commercial .ranking-row {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.admin-scope .ranking-commercial .ranking-row:hover {
+  border-color: hsl(var(--accent) / 0.35);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-scope .ranking-commercial .ranking-row {
+    transition: none;
+  }
+
+  .admin-scope .ranking-commercial .ranking-row:hover {
+    transform: none;
+  }
+}
+
+/* Scrollbar discreta */
+.admin-scope ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.admin-scope ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.admin-scope ::-webkit-scrollbar-thumb {
+  background: hsl(220 14% 24%);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.admin-scope ::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 14% 32%);
+  background-clip: content-box;
+}

@@ -1,0 +1,25 @@
+# Estabilizar o modo Real e comparar com o Demo
+
+## O que os registros mostram agora
+
+- As duas contas foram ligadas com aproximadamente **2 segundos de diferença**. Ambas têm três estratégias manuais ativas, com ficha de R$ 1 por dúzia e multiplicador de gale 3 nas configurações das estratégias.
+- Entre 21:50 e 21:57 UTC, o Demo de suporte@autoroleta.com.br registrou **5 resultados, saldo virtual de R$ 100 para R$ 104**. O Real de datacompy71@gmail.com registrou **4 resultados (3 ganhos e 1 perda), saldo 1win confirmado de R$ 100,23 para R$ 103,23**. Portanto, nesse intervalo consultado, **não havia perda líquida Real confirmada nem erro de liquidação nas quatro apostas concluídas**.
+- O usuário confirmou que **desligou o Real manualmente** às 21:57:46 UTC; não tratar esse desligamento como falha. Às 21:58 UTC, uma quinta aposta Real já aceita pela 1win ainda aguardava `betResult`, com trava por conta ativa. Desligar deve impedir novas apostas, mas não inventar resultado nem abandonar a conciliação da aposta aceita.
+- A defasagem começou antes da primeira liquidação: o Real enviou a primeira entrada em Immersive às **21:51:02**, recebeu a perda da 1win às **21:52:00** e enviou Gale 1 às **21:52:14**; esse gale só terminou às **21:54:01**. O Demo iniciou sua entrada na mesma mesa às **21:51:59** e a liquidou como ganho às **21:53:01**. Às **21:53:35**, o Demo iniciou outra entrada em Mega, enquanto o Real registrou **sinal ignorado por operação ocupada** nessa mesa. Isso confirma que o tempo da operação Real alterou quais sinais seguintes foram aproveitados, não apenas como o relatório os mostra.
+- Apesar das estratégias semelhantes, as **primeiras entradas registradas não são a mesma rodada/instante**: o Real foi enviado quase um minuto antes da entrada Demo. A fonte de resultados da mesa também registra o 30 às 21:51:59, que aparece na primeira perda Real, enquanto o ganho Demo ocorreu no 16 da rodada seguinte às 21:53:01. Não prometer resultado idêntico sem demonstrar que ambos entram na mesma rodada, nem chamar a espera da rodada de erro da liquidação sem evidência.
+
+## Correção proposta
+
+1. **Fechar o diagnóstico da quinta aposta sem apostar novamente:** consultar seu `betResult`, resultado registrado e trava após o desligamento manual; correlacionar por sinal, operação, aposta, mesa e horário. Se o resultado não tiver chegado, manter como não confirmado, preservar evidência e investigar transporte/espera antes de qualquer liberação.
+2. **Comparar rodada a rodada desde o primeiro sinal:** conferir por que o Real entrou às 21:51:02 e o Demo só às 21:51:59 na mesma mesa, incluindo padrão anterior, estratégia, configuração efetiva, rodada visada e regra de seleção. Correlacionar o intervalo até o resultado e os sinais ignorados em Mega com os registros da fonte e da 1win; distinguir atraso de envio, espera normal da rodada e atraso de confirmação.
+3. **Reduzir a defasagem sem apostas duplicadas:** corrigir apenas divergências demonstradas na seleção, gestão, rodada ou processamento do resultado. Se a confirmação Real estiver chegando depois do resultado efetivo da rodada, identificar um mecanismo comprovável de antecipar a informação ou acelerar a entrega sem substituir `betResult` por suposição do feed/saldo. Enquanto uma aposta aceita não terminar, não colocar outra em risco na mesma conta; registrar claramente os sinais que ficaram de fora e retomar análise assim que houver resultado confirmado.
+4. **Tornar estados compreensíveis:** separar na tela “aguardando rodada da 1win”, “resultado pendente de confirmação”, “operação encerrada” e “desligado pelo usuário”; explicar quando outro sinal foi ignorado porque já havia uma aposta em andamento. Um desligamento manual não deve ser apresentado como Stop Win/Loss.
+5. **Validar sem dinheiro Real:** cobrir em testes a equivalência das regras em sinais idênticos, execução assíncrona, resultado atrasado, desconexão, desligamento durante aposta aceita, gale, trava por conta e retomada segura. Conferir novamente registros e tela após a correção; não disparar apostas de teste nem ligar o robô automaticamente.
+
+## Limites de segurança e expectativa
+
+O Demo liquida com a carteira virtual a partir do feed; o Real depende de aceite e resultado final da 1win. Mesmo com regras iguais, não é possível prometer **mesmos ganhos, mesma rodada ou velocidade idêntica** em contas distintas. A meta é que o Real responda com estados claros, encerre resultados confirmados e nunca fique indefinidamente como “em andamento” sem diagnóstico, sem inventar ganhos/perdas ou repetir apostas.
+
+### Detalhes técnicos
+
+Usar os registros `iautobet_strategy_executions`, `iautobet_strategy_activity`, `iautobet_signal_queue`, `iautobet_strategy_states`, `iautobet_native_execution_locks`, configurações por modo e eventos do executor. Respeitar o `betId` correlacionado na mesma conexão WebSocket, a trava por conta e a espera pelo `betResult`; recuperação só com evidência comprovada. Não alterar saldos históricos nem a VPS.

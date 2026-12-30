@@ -1,0 +1,2 @@
+- Persist chart sessions per user/mode, because balances cannot reconstruct session boundaries.
+- Centralize OperAI branding; keep route/data IDs.
