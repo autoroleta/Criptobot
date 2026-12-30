@@ -106,7 +106,12 @@ export default function FastTradeModule() {
     setStrats((s.data ?? []) as Strat[]);
     setOps((o.data ?? []) as Op[]);
     if (mode === "demo") {
-      const w = await db.from("fasttrade_demo_wallets").select("demo_enabled,current_balance,start_balance,session_profit,stop_win,stop_loss").eq("user_id", uid).maybeSingle();
+      let w = await db.from("fasttrade_demo_wallets").select("demo_enabled,current_balance,start_balance,session_profit,stop_win,stop_loss").eq("user_id", uid).maybeSingle();
+      if (!w.data) {
+        // provisiona a carteira demo na primeira entrada (banca virtual padrão)
+        await db.from("fasttrade_demo_wallets").upsert({ user_id: uid }, { onConflict: "user_id" });
+        w = await db.from("fasttrade_demo_wallets").select("demo_enabled,current_balance,start_balance,session_profit,stop_win,stop_loss").eq("user_id", uid).maybeSingle();
+      }
       setOpOn(!!w.data?.demo_enabled);
       const bal = w.data?.current_balance ?? w.data?.start_balance;
       setDemoBal(bal != null ? Number(bal) : null);
