@@ -30,6 +30,27 @@ export function useFastTradeConnection() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
+  // Busca o saldo AO VIVO no FastFlight (via função server-side que usa o
+  // token guardado). Atualiza o estado sem esperar um novo load da view.
+  const syncBalance = useCallback(async () => {
+    try {
+      const { data, error } = await db.functions.invoke("fasttrade-balance");
+      if (error || !data) return;
+      if (data.status === "expired") {
+        setConn((c) => ({ ...c, status: "expired", connected: false }));
+        return;
+      }
+      if (typeof data.balance_cents === "number") {
+        setConn((c) => ({
+          ...c,
+          balanceCents: data.balance_cents,
+          connected: true,
+          status: "connected",
+        }));
+      }
+    } catch { /* silencioso: mantém o último saldo conhecido */ }
+  }, []);
+
   const refresh = useCallback(async () => {
     const { data, error } = await db
       .from("fasttrade_connection_status")
@@ -44,9 +65,23 @@ export function useFastTradeConnection() {
       connectedAt: data.connected_at ?? null,
     });
     setLoading(false);
-  }, []);
+    // mostra o último saldo conhecido na hora e, em seguida, sincroniza ao vivo
+    if (data.status === "connected") void syncBalance();
+  }, [syncBalance]);
 
   useEffect(() => { refresh(); }, [refresh]);
+
+  // Re-sincroniza quando a aba volta ao foco (ex.: voltou do CripTrade depois
+  // de operar manualmente) — assim o saldo nunca fica travado no valor antigo.
+  useEffect(() => {
+    const onFocus = () => { if (document.visibilityState === "visible") void syncBalance(); };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
+  }, [syncBalance]);
 
   /** Conecta a carteira FastFlight. Lança CashbetConnectError com msg amigável. */
   const connect = useCallback(async (email: string, password: string) => {
@@ -80,5 +115,5 @@ export function useFastTradeConnection() {
     }
   }, []);
 
-  return { conn, loading, busy, connect, disconnect, refresh };
+  return { conn, loading, busy, connect, disconnect, refresh, syncBalance };
 }
