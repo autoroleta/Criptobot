@@ -1,4 +1,5 @@
 import RealSimulado from "@/pages/RealSimulado";
+import IndicadoresModule from "@/pages/IndicadoresModule";
 import AdvancedBetPreview from "@/pages/AdvancedBetPreview";
 import RaceBetPreview from "@/pages/RaceBetPreview";
 import TablesPreview from "@/pages/TablesPreview";
@@ -56,6 +57,8 @@ function AppRoutes() {
       <Route path="/light" element={<MaintenanceGate><RoletaAutomato variant="light" /></MaintenanceGate>} />
       <Route path="/autoroleta/baccarat" element={<MaintenanceGate><OneWinIdGate module="baccarat"><BaccaratModule /></OneWinIdGate></MaintenanceGate>} />
       <Route path="/autoroleta/crash" element={<MaintenanceGate><OneWinIdGate module="crash"><CrashModule /></OneWinIdGate></MaintenanceGate>} />
+      <Route path="/Indicadores" element={<IndicadoresModule />} />
+      <Route path="/indicadores" element={<IndicadoresModule />} />
       <Route path="/FastTrade" element={<MaintenanceGate><FastTradeModule /></MaintenanceGate>} />
       <Route path="/fasttrade" element={<MaintenanceGate><FastTradeModule /></MaintenanceGate>} />
       <Route path="/autoroleta-ia" element={<MaintenanceGate><AutoRoletaCompact /></MaintenanceGate>} />
